@@ -70,7 +70,11 @@ export const MainRouter = (): ReactNode => {
                         <Section sx={{ backgroundColor: 'primary.main', height: 506 }}>
                             <Stack sx={{ flex: '1 1 0px', justifyContent: 'center', gap: 4 }}>
                                 <LoaderSkeleton sx={{ height: 64, maxWidth: 340 }} />
-                                <Stack gap={2}>
+                                <Stack
+                                    sx={{
+                                        gap: 2,
+                                    }}
+                                >
                                     <LoaderSkeleton sx={{ height: 24, maxWidth: 900 }} />
                                     <LoaderSkeleton sx={{ height: 24, maxWidth: 900 }} />
                                     <LoaderSkeleton sx={{ height: 24, maxWidth: 900 }} />

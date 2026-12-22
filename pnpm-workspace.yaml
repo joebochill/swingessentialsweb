@@ -1,2 +1,6 @@
 allowBuilds:
-  esbuild: set this to true or false
+  esbuild: true
+minimumReleaseAgeExclude:
+  - '@typescript-eslint/eslint-plugin@8.77.0'
+  - '@typescript-eslint/tsconfig-utils@8.77.0'
+  - '@typescript-eslint/visitor-keys@8.77.0'

@@ -41,7 +41,13 @@ export const NavigationToolbar: React.FC = (): JSX.Element => {
                 />
 
                 {mdUp && (
-                    <Stack direction={'row'} spacing={2} alignItems={'center'}>
+                    <Stack
+                        direction={'row'}
+                        spacing={2}
+                        sx={{
+                            alignItems: 'center',
+                        }}
+                    >
                         <SimpleRouterLink to={ROUTES.PROS} label={'Meet Our Pros'} />
                         <SimpleRouterLink to={ROUTES.TIPS} label={'Tip of the Month'} />
                         <SimpleRouterLink to={ROUTES.BLOG} label={'The 19th Hole'} />
@@ -50,7 +56,13 @@ export const NavigationToolbar: React.FC = (): JSX.Element => {
                 )}
 
                 {!mdUp && (
-                    <Stack direction={'row'} spacing={0.5} alignItems={'center'}>
+                    <Stack
+                        direction={'row'}
+                        spacing={0.5}
+                        sx={{
+                            alignItems: 'center',
+                        }}
+                    >
                         {!token && !smDown && <SignInButton />}
                         <IconButton
                             sx={{

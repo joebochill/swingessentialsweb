@@ -43,7 +43,12 @@ export const UserDetailsDialog: React.FC<UserDetailsDialogProps> = (props) => {
                         <Typography variant={'h6'} sx={{ lineHeight: 1.2 }}>
                             {userProfile.username}
                         </Typography>
-                        <Typography variant={'caption'} display={'block'}>
+                        <Typography
+                            variant={'caption'}
+                            sx={{
+                                display: 'block',
+                            }}
+                        >
                             {`Member since ${joined}`}
                         </Typography>
                         <Typography>{`Email: ${userProfile.email}`}</Typography>

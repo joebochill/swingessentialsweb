@@ -82,12 +82,12 @@ export const SwingEssentialsTheme = createTheme({
                     primary: {
                         variant: 'body1',
                         color: 'text.primary',
-                        fontWeight: 600,
+                        sx: { fontWeight: 600 },
                     },
                     secondary: {
                         variant: 'subtitle2',
                         color: 'text.primary',
-                        fontWeight: 400,
+                        sx: { fontWeight: 400 },
                     },
                 },
             },

@@ -154,7 +154,12 @@ const SignInForm = React.forwardRef<HTMLDivElement, SignInFormProps>((props, ref
             >
                 {isLoading ? <CircularProgress color={'inherit'} size={28} /> : 'Sign In'}
             </Button>
-            <Stack direction={'row'} justifyContent={'space-between'}>
+            <Stack
+                direction={'row'}
+                sx={{
+                    justifyContent: 'space-between',
+                }}
+            >
                 <SimpleLink
                     label={'Forgot Password?'}
                     onClick={(): void => {
@@ -336,7 +341,12 @@ const RegisterForm = React.forwardRef<HTMLDivElement, RegisterFormProps>((props,
             >
                 {isLoading ? <CircularProgress color={'inherit'} size={28} /> : `Create Account`}
             </Button>
-            <Stack direction={'row'} justifyContent={'flex-start'}>
+            <Stack
+                direction={'row'}
+                sx={{
+                    justifyContent: 'flex-start',
+                }}
+            >
                 <SimpleLink
                     label={'Back to Sign In'}
                     onClick={(): void => {
@@ -425,7 +435,12 @@ const ForgotForm = React.forwardRef<HTMLDivElement, ForgotFormProps>((props, ref
                 {complete ? ' Back to Sign In' : 'Send Reset Instructions'}
             </Button>
             {!complete && (
-                <Stack direction={'row'} justifyContent={'flex-end'}>
+                <Stack
+                    direction={'row'}
+                    sx={{
+                        justifyContent: 'flex-end',
+                    }}
+                >
                     <SimpleLink label={'Back to Sign In'} onClick={(): void => onChangeForm('login' as Form)} />
                 </Stack>
             )}
@@ -472,10 +487,14 @@ export const LoginPage: React.FC = () => {
                     >
                         <Stack
                             direction={'row'}
-                            alignItems={'center'}
-                            justifyContent={'center'}
                             className={'slideStack'}
-                            sx={[transformerStyle]}
+                            sx={[
+                                {
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                },
+                                transformerStyle,
+                            ]}
                         >
                             <SignInForm onChangeForm={(f: Form): void => setForm(f)} />
                         </Stack>
@@ -490,7 +509,16 @@ export const LoginPage: React.FC = () => {
                             exit: 250,
                         }}
                     >
-                        <Stack direction={'row'} alignItems={'center'} justifyContent={'center'} sx={transformerStyle}>
+                        <Stack
+                            direction={'row'}
+                            sx={[
+                                {
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                },
+                                ...(Array.isArray(transformerStyle) ? transformerStyle : [transformerStyle]),
+                            ]}
+                        >
                             <RegisterForm onChangeForm={(f: Form): void => setForm(f)} />
                         </Stack>
                     </Slide>
@@ -504,7 +532,16 @@ export const LoginPage: React.FC = () => {
                             exit: 250,
                         }}
                     >
-                        <Stack direction={'row'} alignItems={'center'} justifyContent={'center'} sx={transformerStyle}>
+                        <Stack
+                            direction={'row'}
+                            sx={[
+                                {
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                },
+                                ...(Array.isArray(transformerStyle) ? transformerStyle : [transformerStyle]),
+                            ]}
+                        >
                             <ForgotForm onChangeForm={(f: Form): void => setForm(f)} />
                         </Stack>
                     </Slide>

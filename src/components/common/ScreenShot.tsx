@@ -47,12 +47,12 @@ export const ScreenShot: React.FC<ScreenShotProps> = (props) => {
                     src={iphone}
                     alt={'Iphone device frame'}
                     sx={{
+                        width: '100%',
                         position: 'absolute',
                         top: 0,
                         left: 0,
                         zIndex: 100,
                     }}
-                    width={'100%'}
                 />
             </Box>
         </Box>

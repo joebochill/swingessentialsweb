@@ -125,7 +125,13 @@ const LessonsCard: React.FC<LessonsCardProps> = (props): JSX.Element => {
                 }}
                 action={
                     totalPages > 1 && (
-                        <Stack direction={'row'} alignItems={'center'} spacing={1}>
+                        <Stack
+                            direction={'row'}
+                            spacing={1}
+                            sx={{
+                                alignItems: 'center',
+                            }}
+                        >
                             {page > 1 && (
                                 <ChevronLeft
                                     sx={{
@@ -177,7 +183,13 @@ const LessonsCard: React.FC<LessonsCardProps> = (props): JSX.Element => {
                                         },
                                     }}
                                 />
-                                <Stack direction={'row'} spacing={1} alignItems={'center'}>
+                                <Stack
+                                    direction={'row'}
+                                    spacing={1}
+                                    sx={{
+                                        alignItems: 'center',
+                                    }}
+                                >
                                     {!lesson.viewed && showBadges && (
                                         <Typography
                                             variant={'overline'}
@@ -330,10 +342,12 @@ const LessonDetailsPanel: React.FC<LessonDetailsPanelProps> = (props): JSX.Eleme
                             <Box sx={{ flex: '1 1 0px', background: 'black' }}>
                                 <Box
                                     component={'video'}
-                                    width="100%"
                                     controls
-                                    sx={{ outline: 'none' }}
                                     src={`${BASE_URL}/video_links/${lesson.request_url}/${lesson.fo_swing}`}
+                                    sx={{
+                                        width: '100%',
+                                        outline: 'none',
+                                    }}
                                 >
                                     Your browser does not support the video tag.
                                 </Box>
@@ -341,10 +355,12 @@ const LessonDetailsPanel: React.FC<LessonDetailsPanelProps> = (props): JSX.Eleme
                             <Box sx={{ flex: '1 1 0px', background: 'black' }}>
                                 <Box
                                     component={'video'}
-                                    width="100%"
                                     controls
-                                    sx={{ outline: 'none' }}
                                     src={`${BASE_URL}/video_links/${lesson.request_url}/${lesson.dtl_swing}`}
+                                    sx={{
+                                        width: '100%',
+                                        outline: 'none',
+                                    }}
                                 >
                                     Your browser does not support the video tag.
                                 </Box>
@@ -536,7 +552,7 @@ const LessonDetailsPanel: React.FC<LessonDetailsPanelProps> = (props): JSX.Eleme
                                 },
                                 subheading: {
                                     variant: 'caption',
-                                    textAlign: 'left',
+                                    sx: { textAlign: 'left' },
                                 },
                             }}
                         />

@@ -123,7 +123,13 @@ export const AdminPortalPage: React.FC = (): JSX.Element => {
                                     />
                                 </ListItemIcon>
                                 <ListItemText primary={discount.code} secondary={discount.description} />
-                                <Stack direction={'row'} spacing={1} alignItems={'center'}>
+                                <Stack
+                                    direction={'row'}
+                                    spacing={1}
+                                    sx={{
+                                        alignItems: 'center',
+                                    }}
+                                >
                                     <Typography
                                         variant={'overline'}
                                         sx={{

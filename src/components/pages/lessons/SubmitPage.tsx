@@ -140,8 +140,8 @@ export const SubmitPage: React.FC = (): JSX.Element => {
                 />
             </Banner>
             <Section
-                gap={8}
                 sx={{
+                    gap: 8,
                     alignItems: { xs: 'center', md: 'flex-start' },
                     flexDirection: { xs: 'column-reverse', md: 'row' },
                 }}

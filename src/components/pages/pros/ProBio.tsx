@@ -54,12 +54,6 @@ export const ProBio: React.FC<ProBioProps> = (props) => {
                     />
                     <Stack
                         direction={'row'}
-                        alignItems={'center'}
-                        justifyContent={'center'}
-                        sx={{
-                            mt: 1,
-                            cursor: admin ? 'pointer' : 'initial',
-                        }}
                         onClick={
                             admin
                                 ? (): void => {
@@ -67,13 +61,24 @@ export const ProBio: React.FC<ProBioProps> = (props) => {
                                   }
                                 : undefined
                         }
+                        sx={{
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            mt: 1,
+                            cursor: admin ? 'pointer' : 'initial',
+                        }}
                     >
                         {admin && <Edit sx={{ mr: 0.5 }} />}
                         <Typography variant={'h6'} sx={{ lineHeight: 1 }}>
                             {name}
                         </Typography>
                     </Stack>
-                    <Typography variant={'caption'} display={'block'}>
+                    <Typography
+                        variant={'caption'}
+                        sx={{
+                            display: 'block',
+                        }}
+                    >
                         {title}
                     </Typography>
                 </Stack>

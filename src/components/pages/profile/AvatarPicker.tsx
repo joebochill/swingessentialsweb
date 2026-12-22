@@ -1,5 +1,5 @@
 import React, { useState, ChangeEvent, MouseEvent, useRef, useEffect, useCallback } from 'react';
-import AvatarEditor from 'react-avatar-editor';
+import AvatarEditor, { type AvatarEditorRef } from 'react-avatar-editor';
 import { usePinch } from '@use-gesture/react';
 import {
     DialogProps,
@@ -35,7 +35,7 @@ export const AvatarPickerDialog: React.FC<AvatarDialogProps> = (props) => {
     const xs = useMediaQuery((t) => t.breakpoints.down('sm'));
     const [zoom, setZoom] = useState(1.5);
 
-    const preview = useRef<AvatarEditor>(null);
+    const preview = useRef<AvatarEditorRef>(null);
 
     const [updateUserDetails] = useUpdateUserDetailsMutation();
 
@@ -151,9 +151,9 @@ export const AvatarChanger: React.FC = () => {
 
     return (
         <Stack
-            alignItems={'center'}
-            justifyContent={isLoading ? 'center' : 'flex-end'}
             sx={{
+                alignItems: 'center',
+                justifyContent: isLoading ? 'center' : 'flex-end',
                 backgroundColor: 'primary.light',
                 backgroundImage: !isLoading ? `url(${avatar || '${BASE_URL}/images/profiles/blank.png'})` : undefined,
                 backgroundPosition: 'center center',
