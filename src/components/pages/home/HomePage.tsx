@@ -199,9 +199,8 @@ export const HomePage: React.FC = (): JSX.Element => {
                     headline={'Lessons on your schedule'}
                     body={
                         <span>
-                            Swing Essentials<sup>®</sup> provides you with affordable, individualized one-on-one
-                            lessons from a PGA-certified golf professional from the comfort and convenience of your
-                            home.
+                            Swing Essentials<sup>®</sup> provides you with affordable, individualized one-on-one lessons
+                            from a PGA-certified golf professional from the comfort and convenience of your home.
                         </span>
                     }
                     sx={{ mb: 6 }}
