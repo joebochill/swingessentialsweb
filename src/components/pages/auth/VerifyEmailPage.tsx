@@ -29,8 +29,8 @@ export const VerifyEmailPage: React.FC = () => {
             <Banner background={{ src: bg, position: 'center 70%' }} justifyContent={'center'}>
                 <Stack
                     spacing={2}
-                    alignItems={'center'}
                     sx={{
+                        alignItems: 'center',
                         width: '80%',
                         maxWidth: 512,
                         color: 'primary.contrastText',

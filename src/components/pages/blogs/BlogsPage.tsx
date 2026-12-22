@@ -182,7 +182,7 @@ const BlogDetailsPanel: React.FC<BlogDetailsPanelProps> = (props) => {
                                 },
                                 subheading: {
                                     variant: 'caption',
-                                    textAlign: 'left',
+                                    sx: { textAlign: 'left' },
                                 },
                             }}
                             onClick={
@@ -219,7 +219,14 @@ const BlogDetailsPanel: React.FC<BlogDetailsPanelProps> = (props) => {
                     </>
                 )}
                 {haveDetails && showNavigation && (
-                    <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'} mt={4}>
+                    <Stack
+                        direction={'row'}
+                        sx={{
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                            mt: 4,
+                        }}
+                    >
                         <Button
                             // disabled={!hasNext}
                             onClick={(): void => {

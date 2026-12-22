@@ -269,7 +269,7 @@ const TipDetailsPanel: React.FC<TipDetailsPanelProps> = (props) => {
                                 },
                                 subheading: {
                                     variant: 'caption',
-                                    textAlign: 'left',
+                                    sx: { textAlign: 'left' },
                                 },
                             }}
                             onClick={

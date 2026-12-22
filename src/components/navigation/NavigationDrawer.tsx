@@ -17,11 +17,13 @@ export const NavigationDrawer = (): JSX.Element => {
             onClose={(): void => {
                 dispatch(closeDrawer());
             }}
-            PaperProps={{
-                sx: {
-                    minWidth: 250,
-                    maxWidth: '90%',
-                    color: 'text.primary',
+            slotProps={{
+                paper: {
+                    sx: {
+                        minWidth: 250,
+                        maxWidth: '90%',
+                        color: 'text.primary',
+                    },
                 },
             }}
         >

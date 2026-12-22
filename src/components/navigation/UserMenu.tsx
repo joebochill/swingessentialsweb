@@ -28,8 +28,8 @@ export const UserMenu: React.FC = () => {
                 onClose={closeMenu}
                 anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
                 transformOrigin={{ horizontal: 'right', vertical: 'top' }}
-                MenuListProps={{ sx: { p: 0, minWidth: 200 } }}
                 slotProps={{
+                    list: { sx: { p: 0, minWidth: 200 } },
                     paper: {
                         sx: {
                             color: 'text.primary',

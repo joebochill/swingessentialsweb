@@ -334,7 +334,13 @@ const DiscountControl: React.FC<DiscountControlProps> = (props): JSX.Element => 
                         />
                     )}
                     {showDiscountField && (
-                        <Stack direction={'row'} alignItems={'center'} spacing={2}>
+                        <Stack
+                            direction={'row'}
+                            spacing={2}
+                            sx={{
+                                alignItems: 'center',
+                            }}
+                        >
                             <StyledTextField
                                 fullWidth={false}
                                 darkStyle={false}

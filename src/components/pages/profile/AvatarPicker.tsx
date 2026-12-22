@@ -151,9 +151,9 @@ export const AvatarChanger: React.FC = () => {
 
     return (
         <Stack
-            alignItems={'center'}
-            justifyContent={isLoading ? 'center' : 'flex-end'}
             sx={{
+                alignItems: 'center',
+                justifyContent: isLoading ? 'center' : 'flex-end',
                 backgroundColor: 'primary.light',
                 backgroundImage: !isLoading ? `url(${avatar || '${BASE_URL}/images/profiles/blank.png'})` : undefined,
                 backgroundPosition: 'center center',
