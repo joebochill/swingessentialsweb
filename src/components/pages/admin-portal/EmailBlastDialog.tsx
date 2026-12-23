@@ -254,7 +254,7 @@ export const EmailBlastDialog: React.FC<EmailBlastDialogProps> = ({
     return (
         <Dialog
             open={open}
-            onClose={(_e, _reason) => handleClose()}
+            onClose={() => handleClose()}
             fullWidth
             maxWidth={step === 'confirm' ? 'md' : 'sm'}
             {...dialogProps}
