@@ -25,6 +25,8 @@
         "@mui/x-date-pickers": "^9.20.0",
         "@paypal/react-paypal-js": "^11.0.0",
         "@reduxjs/toolkit": "^2.16.0",
+        "@tiptap/react": "^3.35.3",
+        "@tiptap/starter-kit": "^3.35.3",
         "@use-gesture/react": "^10.3.1",
         "date-fns": "^4.4.0",
         "lodash.debounce": "^4.0.8",

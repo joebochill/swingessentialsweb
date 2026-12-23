@@ -4,22 +4,27 @@ import {
     Typography,
     Card,
     CardHeader,
+    IconButton,
     List,
     ListItem,
     ListItemIcon,
     ListItemText,
     Stack,
     Skeleton,
+    LinearProgress,
 } from '@mui/material';
-import { AddCircle, Security, Edit, Download } from '@mui/icons-material';
+import { Add, Security, Edit, Download } from '@mui/icons-material';
 
 import bg from '../../../assets/images/banners/pros2.jpg';
 import { FullDiscount, useGetDiscountsQuery } from '../../../redux/apiServices/packagesService';
+import { useGetEmailCampaignsQuery } from '../../../redux/apiServices/adminEmailsService';
+import { getCampaignSentDate, formatCampaignDate } from '../../../utilities/campaignDateUtils';
 import { Banner } from '../../layout/Banner';
 import { SectionBlurb } from '../../common/SectionBlurb';
 import { AdminActionToolbar } from '../../common/AdminActionToolbar';
 import { Section } from '../../layout/Section';
 import { EditDiscountDialog } from './EditDiscountDialog';
+import { EmailBlastDialog } from './EmailBlastDialog';
 import { useGetLogsMutation } from '../../../redux/apiServices/logsService';
 
 const BlankDiscount: FullDiscount = {
@@ -38,12 +43,27 @@ type DialogOpen = {
 };
 
 export const AdminPortalPage: React.FC = (): JSX.Element => {
-    // useGoogleAnalyticsPageView();
-    const { data: discounts = [], isFetching } = useGetDiscountsQuery();
+    const { data: discounts = [], isLoading: isLoadingDiscounts } = useGetDiscountsQuery();
     const [downloadLogs] = useGetLogsMutation();
 
     const [activeDiscount, setActiveDiscount] = useState<FullDiscount | null>(null);
     const [showDiscountDialog, setShowDiscountDialog] = useState<DialogOpen>({ open: false, isNew: true });
+    const [showEmailBlastDialog, setShowEmailBlastDialog] = useState<boolean>(false);
+
+    const { data: initialCampaigns = [] } = useGetEmailCampaignsQuery(undefined, {
+        pollingInterval: 0,
+    });
+    const hasActiveCampaign = initialCampaigns.some(
+        (campaign) => campaign.status === 'queued' || campaign.status === 'processing'
+    );
+
+    const {
+        data: campaigns = initialCampaigns,
+        isLoading: isLoadingCampaigns,
+        refetch: refetchCampaigns,
+    } = useGetEmailCampaignsQuery(undefined, {
+        pollingInterval: hasActiveCampaign ? 60000 : 0,
+    });
 
     return (
         <>
@@ -60,22 +80,13 @@ export const AdminPortalPage: React.FC = (): JSX.Element => {
                 <Button
                     variant={'text'}
                     color={'secondary'}
-                    onClick={(): void => setShowDiscountDialog({ open: true, isNew: true })}
-                    startIcon={<AddCircle />}
-                >
-                    New Discount
-                </Button>
-                <Button
-                    variant={'text'}
-                    color={'secondary'}
-                    sx={{ ml: 2 }}
                     onClick={async (): Promise<void> => {
                         try {
                             const result = await downloadLogs().unwrap();
                             if (result.url) {
                                 const link = document.createElement('a');
                                 link.href = result.url;
-                                link.download = 'logs.zip'; // Name of the downloaded file
+                                link.download = 'logs.zip';
                                 document.body.appendChild(link);
                                 link.click();
                                 link.remove();
@@ -102,53 +113,56 @@ export const AdminPortalPage: React.FC = (): JSX.Element => {
                 }}
             />
 
+            <EmailBlastDialog
+                open={showEmailBlastDialog}
+                onClose={(): void => setShowEmailBlastDialog(false)}
+                onCampaignQueued={() => {
+                    refetchCampaigns();
+                }}
+            />
+
             <Section sx={{ alignItems: 'center' }}>
-                <Card sx={{ width: '100%', maxWidth: 512 }}>
-                    <CardHeader
-                        title={'Available Discounts'}
-                        slotProps={{
-                            title: { variant: 'subtitle2' },
-                        }}
-                    />
-                    <List disablePadding sx={{}}>
-                        {discounts.map((discount, ind) => (
-                            <ListItem key={`discount_${ind}`} divider={ind !== discounts.length - 1}>
-                                <ListItemIcon>
-                                    <Edit
-                                        onClick={(): void => {
-                                            setActiveDiscount(discount);
-                                            setShowDiscountDialog({ open: true, isNew: false });
-                                        }}
-                                        sx={{ cursor: 'pointer' }}
-                                    />
-                                </ListItemIcon>
-                                <ListItemText primary={discount.code} secondary={discount.description} />
-                                <Stack
-                                    direction={'row'}
-                                    spacing={1}
-                                    sx={{
-                                        alignItems: 'center',
-                                    }}
+                <Stack
+                    direction={{ xs: 'column', md: 'row' }}
+                    spacing={3}
+                    sx={{ width: '100%', maxWidth: 1048, alignItems: 'flex-start' }}
+                >
+                    <Card sx={{ width: '100%', flex: { md: '1 1 0px' } }}>
+                        <CardHeader
+                            title={'Available Discounts'}
+                            slotProps={{
+                                title: { variant: 'subtitle2' },
+                            }}
+                            action={
+                                <IconButton
+                                    aria-label="New Discount"
+                                    color="secondary"
+                                    onClick={(): void => setShowDiscountDialog({ open: true, isNew: true })}
                                 >
-                                    <Typography
-                                        variant={'overline'}
+                                    <Add />
+                                </IconButton>
+                            }
+                        />
+                        <List disablePadding>
+                            {discounts.map((discount, ind) => (
+                                <ListItem key={`discount_${ind}`} divider={ind !== discounts.length - 1}>
+                                    <ListItemIcon>
+                                        <Edit
+                                            onClick={(): void => {
+                                                setActiveDiscount(discount);
+                                                setShowDiscountDialog({ open: true, isNew: false });
+                                            }}
+                                            sx={{ cursor: 'pointer' }}
+                                        />
+                                    </ListItemIcon>
+                                    <ListItemText primary={discount.code} secondary={discount.description} />
+                                    <Stack
+                                        direction={'row'}
+                                        spacing={1}
                                         sx={{
-                                            fontSize: 10,
-                                            display: 'block',
-                                            lineHeight: 1,
-                                            p: 0.75,
-                                            backgroundColor: 'success.main',
-                                            color: 'success.contrastText',
-                                            fontWeight: 900,
+                                            alignItems: 'center',
                                         }}
                                     >
-                                        {`${discount.type === 'amount' ? '$' : ''}${parseInt(
-                                            discount.value,
-                                            10
-                                        ).toFixed(0)}${discount.type === 'percent' ? '%' : ''}`}
-                                    </Typography>
-
-                                    {parseInt(`${discount.quantity}`, 10) !== -1 && (
                                         <Typography
                                             variant={'overline'}
                                             sx={{
@@ -156,26 +170,118 @@ export const AdminPortalPage: React.FC = (): JSX.Element => {
                                                 display: 'block',
                                                 lineHeight: 1,
                                                 p: 0.75,
-                                                backgroundColor: 'primary.main',
-                                                color: 'primary.contrastText',
+                                                backgroundColor: 'success.main',
+                                                color: 'success.contrastText',
                                                 fontWeight: 900,
                                             }}
                                         >
-                                            {`${discount.quantity} Left`}
+                                            {`${discount.type === 'amount' ? '$' : ''}${parseInt(
+                                                discount.value,
+                                                10
+                                            ).toFixed(0)}${discount.type === 'percent' ? '%' : ''}`}
                                         </Typography>
-                                    )}
-                                </Stack>
-                            </ListItem>
-                        ))}
-                        {isFetching &&
-                            discounts.length === 0 &&
-                            Array.from({ length: 8 }).map((_, i) => (
-                                <ListItem key={i} dense divider>
-                                    <Skeleton sx={{ width: '100%', height: 64 }}></Skeleton>{' '}
+
+                                        {parseInt(`${discount.quantity}`, 10) !== -1 && (
+                                            <Typography
+                                                variant={'overline'}
+                                                sx={{
+                                                    fontSize: 10,
+                                                    display: 'block',
+                                                    lineHeight: 1,
+                                                    p: 0.75,
+                                                    backgroundColor: 'primary.main',
+                                                    color: 'primary.contrastText',
+                                                    fontWeight: 900,
+                                                }}
+                                            >
+                                                {`${discount.quantity} Left`}
+                                            </Typography>
+                                        )}
+                                    </Stack>
                                 </ListItem>
                             ))}
-                    </List>
-                </Card>
+                            {isLoadingDiscounts &&
+                                discounts.length === 0 &&
+                                Array.from({ length: 8 }).map((_, i) => (
+                                    <ListItem key={i} dense divider>
+                                        <Skeleton sx={{ width: '100%', height: 64 }} />
+                                    </ListItem>
+                                ))}
+                        </List>
+                    </Card>
+
+                    <Card sx={{ width: '100%', flex: { md: '1 1 0px' } }}>
+                        <CardHeader
+                            title={'Recent Email Campaigns'}
+                            slotProps={{
+                                title: { variant: 'subtitle2' },
+                            }}
+                            action={
+                                <IconButton
+                                    aria-label="New Email Campaign"
+                                    color="secondary"
+                                    onClick={(): void => setShowEmailBlastDialog(true)}
+                                >
+                                    <Add />
+                                </IconButton>
+                            }
+                        />
+                        <List disablePadding>
+                            {campaigns.map((campaign, ind) => {
+                                const processed = campaign.sent_count + campaign.failed_count;
+                                const pct =
+                                    campaign.total_count > 0
+                                        ? Math.min(100, Math.round((processed / campaign.total_count) * 100))
+                                        : 0;
+                                const isActive = campaign.status === 'queued' || campaign.status === 'processing';
+                                const sentDate = getCampaignSentDate(campaign);
+                                const datePrefix = campaign.completed_at
+                                    ? 'Sent'
+                                    : campaign.started_at
+                                      ? 'Started'
+                                      : 'Queued';
+                                const datePart = sentDate ? `${datePrefix} ${formatCampaignDate(sentDate)}` : null;
+
+                                return (
+                                    <ListItem
+                                        key={campaign.id}
+                                        divider={ind !== campaigns.length - 1}
+                                        sx={{ flexDirection: 'column', alignItems: 'stretch' }}
+                                    >
+                                        <Stack
+                                            direction="row"
+                                            spacing={1}
+                                            sx={{ justifyContent: 'space-between', alignItems: 'center' }}
+                                        >
+                                            <ListItemText
+                                                primary={`#${campaign.id} · ${campaign.subject} ${datePart ? `(${datePart})` : ''}`}
+                                                secondary={`${campaign.status} · ${campaign.sent_count}/${campaign.total_count} sent${campaign.failed_count > 0 ? ` (${campaign.failed_count} failed)` : ''}`}
+                                            />
+                                        </Stack>
+                                        {isActive && (
+                                            <LinearProgress
+                                                variant="determinate"
+                                                value={pct}
+                                                color="secondary"
+                                                sx={{ mt: 1 }}
+                                            />
+                                        )}
+                                    </ListItem>
+                                );
+                            })}
+                            {!isLoadingCampaigns && campaigns.length === 0 && (
+                                <ListItem>
+                                    <ListItemText secondary="No email campaigns sent yet." />
+                                </ListItem>
+                            )}
+                            {isLoadingCampaigns && campaigns.length === 0 && (
+                                <ListItem dense>
+                                    <Skeleton sx={{ width: '100%', height: 56 }} />
+                                </ListItem>
+                            )}
+                        </List>
+                    </Card>
+                </Stack>
             </Section>
         </>
     );
