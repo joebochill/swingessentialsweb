@@ -86,6 +86,17 @@ export type EmailCampaignDetail = EmailCampaignSummary & {
     failures: EmailCampaignFailure[];
 };
 
+export type EmailAsset = {
+    name: string;
+    url: string;
+    size: number;
+    updatedAt: string;
+};
+
+export type EmailAssetsResponse = {
+    assets: EmailAsset[];
+};
+
 type ApiErrorPayload = {
     error?: string;
     message?: string;
@@ -99,7 +110,7 @@ export const adminEmailsApi = createApi({
         baseUrl: BASE_API_URL,
         prepareHeaders,
     }),
-    tagTypes: ['EmailCampaigns', 'EmailCampaign'],
+    tagTypes: ['EmailCampaigns', 'EmailCampaign', 'EmailAssets'],
     endpoints: (builder) => ({
         previewEmailBlast: builder.mutation<EmailBlastPreviewResponse, EmailBlastPreviewRequest>({
             query: (payload) => ({
@@ -147,6 +158,32 @@ export const adminEmailsApi = createApi({
             query: (id) => `admin/emails/campaigns/${id}`,
             providesTags: (_result, _error, id) => [{ type: 'EmailCampaign', id }],
         }),
+        getEmailAssets: builder.query<EmailAssetsResponse, void>({
+            query: () => 'admin/emails/assets',
+            providesTags: ['EmailAssets'],
+            transformErrorResponse: (response: FetchBaseQueryError): string => {
+                if (response.status === 'FETCH_ERROR') {
+                    return 'Network error while loading email images.';
+                }
+                const payload = isApiErrorPayload(response.data) ? response.data : undefined;
+                return payload?.message || payload?.error || 'Failed to load email images.';
+            },
+        }),
+        uploadEmailAsset: builder.mutation<EmailAsset, FormData>({
+            query: (formData) => ({
+                url: 'admin/emails/assets',
+                method: 'POST',
+                body: formData,
+            }),
+            invalidatesTags: ['EmailAssets'],
+            transformErrorResponse: (response: FetchBaseQueryError): string => {
+                if (response.status === 'FETCH_ERROR') {
+                    return 'Network error while uploading email image.';
+                }
+                const payload = isApiErrorPayload(response.data) ? response.data : undefined;
+                return payload?.message || payload?.error || 'Failed to upload email image.';
+            },
+        }),
     }),
 });
 
@@ -155,5 +192,7 @@ export const {
     useSendEmailBlastMutation,
     useGetEmailCampaignsQuery,
     useGetEmailCampaignByIdQuery,
+    useLazyGetEmailAssetsQuery,
+    useUploadEmailAssetMutation,
 } = adminEmailsApi;
 export default adminEmailsApi;
