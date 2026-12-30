@@ -73,7 +73,7 @@ const registrationApi = createApi({
                         break;
                     case 400304:
                     case -1:
-                        message = 'Your your email address has already been verified. Sign in to view your account.';
+                        message = 'Your email address has already been verified. Sign in to view your account.';
                         break;
                     default:
                         message = `Unknown Error: ${code || ''}`;

@@ -4,7 +4,7 @@ import {
     useCreatePayPalOrderMutation,
 } from '../../../redux/apiServices/packagesService';
 import { Box, BoxProps } from '@mui/material';
-import { PayPalButtons } from '@paypal/react-paypal-js';
+import { PayPalOneTimePaymentButton } from '@paypal/react-paypal-js';
 
 type PayPalButtonProps = BoxProps & {
     packageId: number;
@@ -29,12 +29,21 @@ export const PayPalButton: React.FC<PayPalButtonProps> = (props) => {
     return (
         <Box
             sx={[
-                { cursor: 'pointer', backgroundColor: 'background.paper', colorScheme: 'none' },
+                {
+                    cursor: 'pointer',
+                    backgroundColor: 'background.paper',
+                    colorScheme: 'none',
+                    width: '100%',
+                    display: 'flex',
+                    justifyContent: 'center',
+                    '& > paypal-button': { display: 'block', width: '100%' },
+                },
                 ...(Array.isArray(sx) ? sx : [sx]),
             ]}
             {...other}
         >
-            <PayPalButtons
+            <PayPalOneTimePaymentButton
+                type="pay"
                 onClick={onClick}
                 createOrder={async () => {
                     try {
@@ -44,7 +53,7 @@ export const PayPalButton: React.FC<PayPalButtonProps> = (props) => {
                             total,
                         }).unwrap();
                         if (response.id) {
-                            return response.id;
+                            return { orderId: response.id };
                         } else {
                             throw new Error('Failed to create PayPal order');
                         }
@@ -55,19 +64,16 @@ export const PayPalButton: React.FC<PayPalButtonProps> = (props) => {
                 }}
                 onApprove={async (data) => {
                     await capturePayPalOrder({
-                        orderId: data.orderID,
+                        orderId: data.orderId,
                         packageId,
                         coupon: couponCode,
                         total,
-                    });
+                    }).unwrap();
                 }}
                 onCancel={onCanceled}
-                forceReRender={[packageId, couponCode, total]}
-                style={{
-                    shape: 'rect',
-                    color: 'gold',
-                    label: 'pay',
-                    height: 36,
+                onError={(error) => {
+                    console.error('PayPal checkout failed:', error);
+                    onError?.();
                 }}
             />
         </Box>

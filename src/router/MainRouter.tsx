@@ -33,6 +33,9 @@ const OrderPage = lazy(() => import('../components/pages').then((module) => ({ d
 const AdminPortalPage = lazy(() =>
     import('../components/pages').then((module) => ({ default: module.AdminPortalPage }))
 );
+const UnsubscribePage = lazy(() =>
+    import('../components/pages').then((module) => ({ default: module.UnsubscribePage }))
+);
 
 const LoaderSkeleton: React.FC<SkeletonProps> = ({ sx, ...other }) => {
     return (
@@ -70,7 +73,11 @@ export const MainRouter = (): ReactNode => {
                         <Section sx={{ backgroundColor: 'primary.main', height: 506 }}>
                             <Stack sx={{ flex: '1 1 0px', justifyContent: 'center', gap: 4 }}>
                                 <LoaderSkeleton sx={{ height: 64, maxWidth: 340 }} />
-                                <Stack gap={2}>
+                                <Stack
+                                    sx={{
+                                        gap: 2,
+                                    }}
+                                >
                                     <LoaderSkeleton sx={{ height: 24, maxWidth: 900 }} />
                                     <LoaderSkeleton sx={{ height: 24, maxWidth: 900 }} />
                                     <LoaderSkeleton sx={{ height: 24, maxWidth: 900 }} />
@@ -99,6 +106,7 @@ export const MainRouter = (): ReactNode => {
 
                     <Route path={`${ROUTES.REGISTER}/:key`} element={<VerifyEmailPage />} />
                     <Route path={`${ROUTES.RESET}/:key`} element={<ResetPasswordPage />} />
+                    <Route path={`${ROUTES.UNSUBSCRIBE}/:token?`} element={<UnsubscribePage />} />
 
                     <Route path={`${ROUTES.PROS}`} element={<ProsPage />} />
                     <Route path={`${ROUTES.BLOG}/:id?`} element={<BlogsPage />} />

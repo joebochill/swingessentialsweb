@@ -14,6 +14,7 @@ type SectionBlurbProps = BoxProps & {
 export const SectionBlurb: React.FC<SectionBlurbProps> = (props) => {
     const { headline, sx, subheading, body, icon, slotProps = {}, ...other } = props;
     const { body: bodySlotProps, ...headlineSlotProps } = slotProps;
+    const { sx: bodySx, ...otherBodyProps } = bodySlotProps ?? {};
     const isSmall = useMediaQuery((theme: Theme) => theme.breakpoints.down('md'));
 
     return (
@@ -27,12 +28,11 @@ export const SectionBlurb: React.FC<SectionBlurbProps> = (props) => {
             <FancyHeadline icon={icon} headline={headline} subheading={subheading} slotProps={headlineSlotProps} />
             <Typography
                 variant={isSmall ? 'h6' : 'h5'}
-                fontWeight={400}
-                lineHeight={1.6}
-                {...bodySlotProps}
+                {...otherBodyProps}
                 sx={[
+                    { fontWeight: 400, lineHeight: 1.6 },
                     { textAlign: { xs: 'center', md: 'left' }, wordBreak: 'break-word' },
-                    ...(Array.isArray(bodySlotProps?.sx) ? bodySlotProps.sx : [bodySlotProps?.sx]),
+                    ...(Array.isArray(bodySx) ? bodySx : [bodySx]),
                 ]}
             >
                 {body}

@@ -67,7 +67,13 @@ export const Footer: React.FC = () => {
                         <Email fontSize="inherit" />
                     </IconButton>
                 </Box>
-                <Stack direction={'row'} justifyContent={'center'} gap={2}>
+                <Stack
+                    direction={'row'}
+                    sx={{
+                        justifyContent: 'center',
+                        gap: 2,
+                    }}
+                >
                     <SimpleRouterLink to={ROUTES.PRIVACY} label={'Privacy Policy'}></SimpleRouterLink>
                     <SimpleRouterLink to={ROUTES.TERMS} label={'Terms of Use'}></SimpleRouterLink>
                 </Stack>

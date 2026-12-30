@@ -1,4 +1,4 @@
-import React, { JSX, PropsWithChildren } from 'react';
+import React, { CSSProperties, JSX, PropsWithChildren } from 'react';
 import { Box, Stack, StackProps, Theme, useMediaQuery } from '@mui/material';
 import { useDarkMode } from '../../hooks';
 
@@ -13,6 +13,8 @@ type BannerProps = StackProps & {
     };
     noPadding?: boolean;
     contentPosition?: 'static' | 'absolute';
+    alignItems?: CSSProperties['alignItems'];
+    justifyContent?: CSSProperties['justifyContent'];
 };
 
 export const Banner: React.FC<PropsWithChildren<BannerProps>> = (props): JSX.Element => {
@@ -75,9 +77,9 @@ export const Banner: React.FC<PropsWithChildren<BannerProps>> = (props): JSX.Ele
             >
                 <Stack
                     direction={'row'}
-                    justifyContent={justifyContent}
-                    alignItems={alignItems}
                     sx={{
+                        justifyContent: justifyContent,
+                        alignItems: alignItems,
                         position: 'relative',
                         height: '100%',
                         width: '100%',

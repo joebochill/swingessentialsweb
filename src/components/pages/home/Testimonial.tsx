@@ -119,10 +119,22 @@ export const Testimonial: React.FC<TestimonialProps> = (props) => {
                     {initials}
                 </Avatar>
 
-                <Typography variant={'h5'} noWrap fontWeight={600}>
+                <Typography
+                    variant={'h5'}
+                    noWrap
+                    sx={{
+                        fontWeight: 600,
+                    }}
+                >
                     {name}
                 </Typography>
-                <Typography variant={'caption'} noWrap display={'block'}>
+                <Typography
+                    variant={'caption'}
+                    noWrap
+                    sx={{
+                        display: 'block',
+                    }}
+                >
                     <i>{location}</i>
                 </Typography>
                 <Typography noWrap variant={'caption'}>{`Member since ${joined}`}</Typography>

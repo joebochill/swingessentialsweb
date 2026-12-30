@@ -59,7 +59,14 @@ export const PlaceHolderVideo: React.FC<PlaceholderVideoProps> = (props) => {
                     ]}
                 >
                     {!videoSrc && (
-                        <Stack alignItems={'center'} justifyContent={'center'} sx={{ position: 'absolute', inset: 0 }}>
+                        <Stack
+                            sx={{
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                position: 'absolute',
+                                inset: 0,
+                            }}
+                        >
                             {swingType === 'dtl' ? (
                                 <Dtl style={{ maxHeight: '40%', fill: 'currentcolor' }} />
                             ) : (
@@ -69,7 +76,12 @@ export const PlaceHolderVideo: React.FC<PlaceholderVideoProps> = (props) => {
                     )}
                     {!videoSrc && (
                         <Stack sx={{ position: 'absolute', inset: 0, p: 2, alignItems: 'center' }}>
-                            <Typography variant={'subtitle1'} color={'text.primary'}>
+                            <Typography
+                                variant={'subtitle1'}
+                                sx={{
+                                    color: 'text.primary',
+                                }}
+                            >
                                 {title}
                             </Typography>
                         </Stack>
@@ -171,31 +183,35 @@ export const PlaceholderText: React.FC<PlaceholderTextProps> = (props) => {
         <Box {...boxProps} sx={[{ textAlign: 'center' }, ...(Array.isArray(sx) ? sx : [sx])]}>
             {!showField && (
                 <Stack
-                    alignItems={'center'}
-                    justifyContent={'center'}
                     direction={'row'}
                     spacing={1}
-                    sx={(t) => ({
-                        width: '100%',
-                        backgroundColor: 'primary.light',
-                        border: `2px dashed`,
-                        borderColor: 'secondary.main',
-                        cursor: 'pointer',
-                        '&:hover': {
-                            backgroundColor: `color-mix(in srgb, ${t.vars.palette.primary.light}, #000000 4%)`,
-                        },
-                        ...t.applyStyles('dark', {
-                            backgroundColor: `rgba(${t.vars.palette.primary.mainChannel} / 0.12)`,
-                            '&:hover': {
-                                backgroundColor: `rgba(${t.vars.palette.primary.mainChannel} / 0.08)`,
-                            },
-                        }),
-                        p: 2,
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                    })}
                     onClick={(): void => setShowField(true)}
+                    sx={[
+                        {
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                        },
+                        (t) => ({
+                            width: '100%',
+                            backgroundColor: 'primary.light',
+                            border: `2px dashed`,
+                            borderColor: 'secondary.main',
+                            cursor: 'pointer',
+                            '&:hover': {
+                                backgroundColor: `color-mix(in srgb, ${t.vars.palette.primary.light}, #000000 4%)`,
+                            },
+                            ...t.applyStyles('dark', {
+                                backgroundColor: `rgba(${t.vars.palette.primary.mainChannel} / 0.12)`,
+                                '&:hover': {
+                                    backgroundColor: `rgba(${t.vars.palette.primary.mainChannel} / 0.08)`,
+                                },
+                            }),
+                            p: 2,
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                        }),
+                    ]}
                 >
                     <AddCircle />
                     <Typography variant={'button'} sx={{ userSelect: 'none' }}>

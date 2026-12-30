@@ -41,11 +41,27 @@ export const FancyHeadline: React.FC<FancyHeadlineProps> = (props) => {
             )}
 
             <Stack>
-                <Typography variant={'h4'} fontWeight={600} {...slotProps.headline}>
+                <Typography
+                    variant={'h4'}
+                    {...slotProps.headline}
+                    sx={[
+                        { fontWeight: 600 },
+                        ...(Array.isArray(slotProps.headline?.sx) ? slotProps.headline.sx : [slotProps.headline?.sx]),
+                    ]}
+                >
                     {headline}
                 </Typography>
                 {subheading && (
-                    <Typography variant={'subtitle2'} fontWeight={400} {...slotProps.subheading}>
+                    <Typography
+                        variant={'subtitle2'}
+                        {...slotProps.subheading}
+                        sx={[
+                            { fontWeight: 400 },
+                            ...(Array.isArray(slotProps.subheading?.sx)
+                                ? slotProps.subheading.sx
+                                : [slotProps.subheading?.sx]),
+                        ]}
+                    >
                         {subheading}
                     </Typography>
                 )}

@@ -19,11 +19,12 @@ export const EmptyState: React.FC<EmptyStateProps> = (props) => {
 
     return (
         <Stack
-            justifyContent={'center'}
-            alignItems={'center'}
             spacing={2}
+            {...otherProps}
             sx={[
                 {
+                    justifyContent: 'center',
+                    alignItems: 'center',
                     color: 'text.primary',
                     // height: '100%',
                     // minHeight: '100%',
@@ -32,7 +33,6 @@ export const EmptyState: React.FC<EmptyStateProps> = (props) => {
                 },
                 ...(Array.isArray(sx) ? sx : [sx]),
             ]}
-            {...otherProps}
         >
             {icon && (
                 <Box
@@ -46,7 +46,7 @@ export const EmptyState: React.FC<EmptyStateProps> = (props) => {
                 </Box>
             )}
             {title && (
-                <Typography variant="h6" color="inherit">
+                <Typography variant="h6" sx={{ color: 'inherit' }}>
                     {title}
                 </Typography>
             )}

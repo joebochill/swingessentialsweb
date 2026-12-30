@@ -199,9 +199,8 @@ export const HomePage: React.FC = (): JSX.Element => {
                     headline={'Lessons on your schedule'}
                     body={
                         <span>
-                            Swing Essentials<sup>®</sup> provides you with affordable, individualized one-on-one
-                            lessons from a PGA-certified golf professional from the comfort and convenience of your
-                            home.
+                            Swing Essentials<sup>®</sup> provides you with affordable, individualized one-on-one lessons
+                            from a PGA-certified golf professional from the comfort and convenience of your home.
                         </span>
                     }
                     sx={{ mb: 6 }}
@@ -214,9 +213,9 @@ export const HomePage: React.FC = (): JSX.Element => {
                     ].map((text, i) => (
                         <Stack
                             key={`step${i}`}
-                            alignItems={'center'}
-                            gap={2}
                             sx={{
+                                alignItems: 'center',
+                                gap: 2,
                                 flexDirection: { xs: 'column', md: 'row' },
                             }}
                         >
@@ -233,7 +232,12 @@ export const HomePage: React.FC = (): JSX.Element => {
                                     justifyContent: 'center',
                                 }}
                             >
-                                <Typography variant={'h4'} fontWeight={'700'}>
+                                <Typography
+                                    variant={'h4'}
+                                    sx={{
+                                        fontWeight: '700',
+                                    }}
+                                >
                                     {i + 1}
                                 </Typography>
                             </Box>
@@ -244,7 +248,13 @@ export const HomePage: React.FC = (): JSX.Element => {
             </Section>
 
             <Section>
-                <Grid container justifyContent={'center'} alignContent={'stretch'} /*sx={{ m: -6 }}*/>
+                <Grid
+                    container
+                    sx={{
+                        justifyContent: 'center',
+                        alignContent: 'stretch',
+                    }}
+                >
                     <Grid size={{ xs: 12, md: 4 }}>
                         <InfoCard
                             src={pros}

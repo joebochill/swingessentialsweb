@@ -12,3 +12,4 @@ export { ProfilePage } from './profile/ProfilePage';
 export { ProsPage } from './pros/ProsPage';
 export { TermsPage } from './terms/TermsPage';
 export { TipsPage } from './tips/TipsPage';
+export { UnsubscribePage } from './unsubscribe/UnsubscribePage';

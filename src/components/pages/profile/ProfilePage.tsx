@@ -404,7 +404,12 @@ export const ProfilePage: React.FC = () => {
                                 <Typography variant={'h6'} sx={{ lineHeight: 1.2 }}>
                                     {user.username}
                                 </Typography>
-                                <Typography variant={'caption'} display={'block'}>
+                                <Typography
+                                    variant={'caption'}
+                                    sx={{
+                                        display: 'block',
+                                    }}
+                                >
                                     {`Member since ${joined}`}
                                 </Typography>
                                 <ChangePassword sx={{ mt: 2 }} />
@@ -417,7 +422,14 @@ export const ProfilePage: React.FC = () => {
             </Banner>
 
             <Section>
-                <Grid container justifyContent={'center'} alignContent={'stretch'} sx={{ m: -6 }}>
+                <Grid
+                    container
+                    sx={{
+                        justifyContent: 'center',
+                        alignContent: 'stretch',
+                        m: -6,
+                    }}
+                >
                     <Grid size={{ xs: 12, md: 4 }}>
                         <InfoCard
                             src={lessonsImg}

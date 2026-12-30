@@ -10,7 +10,14 @@ import {
     DialogActions,
     useMediaQuery,
 } from '@mui/material';
-import { DatePicker, DatePickerProps, MobileDatePicker } from '@mui/x-date-pickers';
+import {
+    DatePicker,
+    DatePickerProps,
+    MobileDatePicker,
+    PickersActionBarProps,
+    PickersTextField,
+    usePickerActionsContext,
+} from '@mui/x-date-pickers';
 import { Visibility, VisibilityOff } from '@mui/icons-material';
 import { useDarkMode } from '../../hooks';
 
@@ -39,17 +46,21 @@ const styles = {
     },
 };
 
+const getDarkInputSx = (theme: Theme) => ({
+    textAlign: 'left',
+    '--inputBackgroundColor': '255,255,255',
+    ...styles.input,
+    '&.Mui-focused': styles.focused,
+    ...(theme.applyStyles &&
+        theme.applyStyles('dark', {
+            '--inputBackgroundColor': '0,0,0',
+        })),
+});
+
 type StyledTextFieldProps = TextFieldProps & { darkStyle?: boolean };
 export const StyledTextField: React.FC<StyledTextFieldProps> = (props) => {
     const { isDarkMode } = useDarkMode();
-    const {
-        slotProps = {},
-        InputProps,
-        darkStyle = isDarkMode,
-        variant = 'filled',
-        color = 'secondary',
-        ...other
-    } = props;
+    const { slotProps = {}, darkStyle = isDarkMode, variant = 'filled', color = 'secondary', ...other } = props;
 
     const { input: inputSlotProps, ...otherSlotProps } = slotProps;
 
@@ -59,22 +70,14 @@ export const StyledTextField: React.FC<StyledTextFieldProps> = (props) => {
             variant={variant}
             color={color}
             slotProps={{
-                input: {
-                    ...inputSlotProps,
-                    ...InputProps,
-                    sx: darkStyle
-                        ? (theme: Theme) => ({
-                              // ...(InputProps?.sx ?? {}),
-                              textAlign: 'left',
-                              '--inputBackgroundColor': '255,255,255',
-                              ...styles.input,
-                              '&.Mui-focused': styles.focused,
-                              ...(theme.applyStyles &&
-                                  theme.applyStyles('dark', {
-                                      '--inputBackgroundColor': '0,0,0',
-                                  })),
-                          })
-                        : {},
+                input: (ownerState) => {
+                    const providedInputProps =
+                        typeof inputSlotProps === 'function' ? inputSlotProps(ownerState) : (inputSlotProps ?? {});
+
+                    return {
+                        ...providedInputProps,
+                        sx: darkStyle ? getDarkInputSx : providedInputProps.sx,
+                    };
                 },
                 ...otherSlotProps,
             }}
@@ -113,50 +116,67 @@ export const StyledPassword: React.FC<StyledTextFieldProps> = (props) => {
     );
 };
 
-type StyledDatePickerProps<TDate extends Date> = DatePickerProps<TDate> & {
+const StyledDatePickerActionBar: React.FC<PickersActionBarProps> = () => {
+    const { cancelValueChanges, acceptValueChanges } = usePickerActionsContext();
+
+    return (
+        <DialogActions style={{ gridColumn: '1 / 4', gridRow: 3 }}>
+            <Button color="secondary" variant="outlined" onClick={cancelValueChanges}>
+                Cancel
+            </Button>
+            <Button color="primary" variant="contained" onClick={acceptValueChanges}>
+                OK
+            </Button>
+        </DialogActions>
+    );
+};
+
+type StyledDatePickerProps = DatePickerProps & {
     darkStyle?: boolean;
 };
-export const StyledDatePicker: React.FC<StyledDatePickerProps<Date>> = (props) => {
-    const { darkStyle } = props;
+export const StyledDatePicker: React.FC<StyledDatePickerProps> = (props) => {
+    const { darkStyle, slotProps, slots, ...pickerProps } = props;
+    const { isDarkMode } = useDarkMode();
     const isTouchDevice = useMediaQuery('(pointer: coarse)'); // Detect coarse pointer devices
+    const shouldUseDarkStyle = darkStyle ?? isDarkMode;
+    const textFieldSlotProps: NonNullable<DatePickerProps['slotProps']>['textField'] = (ownerState) => {
+        const providedProps =
+            typeof slotProps?.textField === 'function' ? slotProps.textField(ownerState) : (slotProps?.textField ?? {});
+        const inputSlotProps = providedProps.slotProps?.input;
+
+        return {
+            fullWidth: true,
+            variant: 'filled',
+            color: 'secondary',
+            ...providedProps,
+            slotProps: {
+                ...providedProps.slotProps,
+                input: {
+                    ...inputSlotProps,
+                    sx: shouldUseDarkStyle ? getDarkInputSx : inputSlotProps?.sx,
+                },
+            },
+        };
+    };
+    const pickerSlots = {
+        textField: PickersTextField,
+        ...slots,
+    };
+    const pickerSlotProps = {
+        ...slotProps,
+        textField: textFieldSlotProps,
+    };
 
     return isTouchDevice ? (
         <MobileDatePicker
-            color="secondary"
             slots={{
-                textField: StyledTextField,
-                actionBar: ({ onCancel, onAccept }) => (
-                    <DialogActions style={{ gridColumn: '1 / 4', gridRow: 3 }}>
-                        <Button color="secondary" variant="outlined" onClick={onCancel}>
-                            Cancel
-                        </Button>
-                        <Button color="primary" variant="contained" onClick={onAccept}>
-                            OK
-                        </Button>
-                    </DialogActions>
-                ),
+                ...pickerSlots,
+                actionBar: slots?.actionBar ?? StyledDatePickerActionBar,
             }}
-            slotProps={{
-                textField: {
-                    // @ts-expect-error darkStyle is on StyledTextField
-                    darkStyle,
-                },
-            }}
-            {...props}
+            slotProps={pickerSlotProps}
+            {...pickerProps}
         />
     ) : (
-        <DatePicker
-            color="secondary"
-            slots={{
-                textField: StyledTextField,
-            }}
-            slotProps={{
-                textField: {
-                    // @ts-expect-error darkStyle is on StyledTextField
-                    darkStyle,
-                },
-            }}
-            {...props}
-        />
+        <DatePicker slots={pickerSlots} slotProps={pickerSlotProps} {...pickerProps} />
     );
 };

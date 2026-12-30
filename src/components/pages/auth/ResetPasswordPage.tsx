@@ -42,14 +42,14 @@ export const ResetPasswordPage: React.FC = () => {
         <>
             <Banner background={{ src: bg, position: 'center 70%' }} justifyContent={'center'}>
                 <Stack
+                    spacing={2}
                     sx={{
+                        alignItems: 'center',
                         width: '80%',
                         maxWidth: 512,
                         color: 'white',
                         textAlign: 'center',
                     }}
-                    spacing={2}
-                    alignItems={'center'}
                 >
                     <>
                         {loading && (
