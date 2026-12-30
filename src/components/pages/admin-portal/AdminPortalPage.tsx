@@ -49,21 +49,27 @@ export const AdminPortalPage: React.FC = (): JSX.Element => {
     const [activeDiscount, setActiveDiscount] = useState<FullDiscount | null>(null);
     const [showDiscountDialog, setShowDiscountDialog] = useState<DialogOpen>({ open: false, isNew: true });
     const [showEmailBlastDialog, setShowEmailBlastDialog] = useState<boolean>(false);
-
-    const { data: initialCampaigns = [] } = useGetEmailCampaignsQuery(undefined, {
-        pollingInterval: 0,
-    });
-    const hasActiveCampaign = initialCampaigns.some(
-        (campaign) => campaign.status === 'queued' || campaign.status === 'processing'
-    );
+    const [hasActiveCampaign, setHasActiveCampaign] = useState<boolean>(false);
 
     const {
-        data: campaigns = initialCampaigns,
+        data: campaigns = [],
         isLoading: isLoadingCampaigns,
         refetch: refetchCampaigns,
     } = useGetEmailCampaignsQuery(undefined, {
         pollingInterval: hasActiveCampaign ? 60000 : 0,
     });
+
+    const syncActivePolling = (list: typeof campaigns) => {
+        const anyInProgress = list.some((campaign) => campaign.status === 'queued' || campaign.status === 'processing');
+        setHasActiveCampaign(anyInProgress);
+    };
+
+    const refreshCampaigns = async () => {
+        const result = await refetchCampaigns();
+        if (result.data) {
+            syncActivePolling(result.data);
+        }
+    };
 
     return (
         <>
@@ -115,9 +121,13 @@ export const AdminPortalPage: React.FC = (): JSX.Element => {
 
             <EmailBlastDialog
                 open={showEmailBlastDialog}
-                onClose={(): void => setShowEmailBlastDialog(false)}
+                onClose={(): void => {
+                    setShowEmailBlastDialog(false);
+                    void refreshCampaigns();
+                }}
                 onCampaignQueued={() => {
-                    refetchCampaigns();
+                    setHasActiveCampaign(true);
+                    void refreshCampaigns();
                 }}
             />
 
@@ -136,8 +146,8 @@ export const AdminPortalPage: React.FC = (): JSX.Element => {
                             action={
                                 <IconButton
                                     aria-label="New Discount"
-                                    color="secondary"
                                     onClick={(): void => setShowDiscountDialog({ open: true, isNew: true })}
+                                    sx={{ color: 'common.white' }}
                                 >
                                     <Add />
                                 </IconButton>
@@ -219,8 +229,8 @@ export const AdminPortalPage: React.FC = (): JSX.Element => {
                             action={
                                 <IconButton
                                     aria-label="New Email Campaign"
-                                    color="secondary"
                                     onClick={(): void => setShowEmailBlastDialog(true)}
+                                    sx={{ color: 'common.white' }}
                                 >
                                     <Add />
                                 </IconButton>
